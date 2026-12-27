@@ -16,14 +16,14 @@
         <div class="nav-links">
             <a href="/" class="active">Home</a>
             <a href="#kategori">Kategori</a>
-            <a href="#produk">Menu Roti</a>
+            <a href="{{ route('products.index') }}">Menu Roti</a>
             <a href="#tentang">Tentang Kami</a>
         </div>
 
         <div class="nav-actions">
             @if (Route::has('login'))
                 @auth
-                    <a href="{{ url('/dashboard') }}" class="login-btn">Dashboard</a>
+                    <a href="{{ route(auth()->user()->role.'.dashboard') }}" class="login-btn">Dashboard</a>
                 @else
                     <a href="{{ route('login') }}" class="login-btn">Login</a>
                     @if (Route::has('register'))
@@ -45,7 +45,7 @@
                 untuk menemani hari-harimu.
             </p>
 
-            <a href="#produk" class="primary-btn">Jelajahi Menu →</a>
+            <a href="{{ route('products.index') }}" class="primary-btn">Jelajahi Menu →</a>
 
             <div class="hero-note">
                 <span>✦</span> Freshly baked every day
@@ -72,25 +72,25 @@
         </div>
 
         <div class="category-grid">
-            <a href="#produk" class="category-card">
+            <a href="{{ route('products.index', ['category' => 'Croissant']) }}" class="category-card">
                 <span>🥐</span>
                 <h3>Croissant</h3>
                 <p>Flaky & buttery</p>
             </a>
 
-            <a href="#produk" class="category-card">
+            <a href="{{ route('products.index', ['category' => 'Bread']) }}" class="category-card">
                 <span>🍞</span>
                 <h3>Bread</h3>
                 <p>Soft & delicious</p>
             </a>
 
-            <a href="#produk" class="category-card">
+            <a href="{{ route('products.index', ['category' => 'Cake']) }}" class="category-card">
                 <span>🍰</span>
                 <h3>Cake</h3>
                 <p>Sweet moments</p>
             </a>
 
-            <a href="#produk" class="category-card">
+            <a href="{{ route('products.index', ['category' => 'Cookies']) }}" class="category-card">
                 <span>🍪</span>
                 <h3>Cookies</h3>
                 <p>Little happiness</p>
