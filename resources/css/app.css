@@ -303,3 +303,9 @@ footer small {
         align-items: flex-start;
     }
 }
+
+.navbar.navbar-roti {
+    background: #4a2e20;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
