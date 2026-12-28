@@ -6,6 +6,8 @@ use App\Http\Controllers\Auth\AuthController;
 
 // Halaman utama BakeStock
 Route::view('/', 'home')->name('home');
+Route::resource('products', \App\Http\Controllers\ProductController::class)
+    ->only(['index', 'show']);
 
 // Route untuk pengguna yang belum login
 Route::middleware('guest')->group(function () {
@@ -37,6 +39,16 @@ Route::middleware('auth')->group(function () {
         Route::get('/admin/dashboard', function () {
             return view('admin.dashboard');
         })->name('admin.dashboard');
+
+        // Kelola produk
+        Route::resource('admin/products', \App\Http\Controllers\Admin\ProductController::class)
+            ->except('show')
+            ->names('admin.products');
+
+        // Kelola kategori
+        Route::resource('admin/categories', \App\Http\Controllers\Admin\CategoryController::class)
+            ->only(['index', 'store', 'update', 'destroy'])
+            ->names('admin.categories');
     });
 
     // Halaman khusus pelanggan
